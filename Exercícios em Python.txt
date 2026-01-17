@@ -1,0 +1,83 @@
+----------------------------------
+1.) Tabuada simples 7.
+----------------------------------
+numero = 7
+for i in range(1, 11):
+    resultado = numero * i
+    print(f"{numero} x {i} = {resultado}")
+
+----------------------------------
+2.) Contador de Vogais.
+----------------------------------
+def contar_vogais(texto):
+    vogais = "aeiouAEIOU"
+    contador = 0
+    
+    for letra in texto:
+        if letra in vogais:
+            contador += 1
+    
+    return contador
+
+resultado = contar_vogais("Python Developer")
+print(resultado)
+
+----------------------------------
+3.) Checador de Palíndromo Básico 
+----------------------------------
+def e_palindromo(texto):
+    texto_invertido = texto[::-1]
+    return texto == texto_invertido
+
+# exemplo do uso
+print(e_palindromo("arara"))  # Saída: True
+print(e_palindromo("teste"))  # Saída: False
+
+--------------------------------
+4.) Filtragem de Lista 
+--------------------------------
+numeros = [12, 5, 23, 8, 17, 40, 3, 30]
+filtrados = []
+
+for numero in numeros:
+    if numero > 15 and numero % 2 == 0:
+        filtrados.append(numero)
+
+print(filtrados)
+
+----------------------------------------
+5.) Números primos em um intervalo 
+----------------------------------------
+def numeros_primos(N):
+    """
+    Encontra e imprime todos os números primos de 1 até N
+    """
+    primos = []
+    
+    for numero in range(2, N + 1):
+        eh_primo = True
+        
+        # Verifica se o número é divisível por algum número menor que ele
+        for divisor in range(2, numero):
+            if numero % divisor == 0:
+                eh_primo = False
+                break
+        
+        # Se for primo adiciona na lista.
+        if eh_primo:
+            primos.append(numero)
+    
+    print(", ".join(map(str, primos)))
+
+numeros_primos(20)
+
+
+
+
+
+
+
+
+
+
+
